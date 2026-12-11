@@ -1,13 +1,7 @@
-
 import requests
+import time
 
 url = "https://fflikee-peach.vercel.app/nmcdx&like"
-
-params = {
-    "uid": "279804426",
-    "server_name": "BD",
-    "key": "LCXNR"
-}
 
 headers = {
     "accept": "*/*",
@@ -15,30 +9,40 @@ headers = {
     "user-agent": "Mozilla/5.0"
 }
 
-try:
-    response = requests.get(
-        url,
-        params=params,
-        headers=headers,
-        timeout=30
-    )
+server_name = "BD"
+api_key = "LCXNR"
 
-    response.raise_for_status()
-    data = response.json()
+# Membaca UID dari sep.txt
+with open("sep.txt", "r") as file:
+    uids = [line.strip() for line in file if line.strip()]
 
-    result = {
-        "UID": data.get("UID"),
-        "PlayerNickname": data.get("PlayerNickname"),
-        "LikesGivenByAPI": data.get("LikesGivenByAPI"),
-        "LikesbeforeCommand": data.get("LikesbeforeCommand"),
-        "LikesafterCommand": data.get("LikesafterCommand")
+for uid in uids:
+    params = {
+        "uid": uid,
+        "server_name": server_name,
+        "key": api_key
     }
 
-    for key, value in result.items():
-        print(f"{key}: {value}")
+    try:
+        response = requests.get(
+            url,
+            params=params,
+            headers=headers,
+            timeout=30
+        )
 
-except requests.exceptions.RequestException as e:
-    print(f"Request Error: {e}")
+        response.raise_for_status()
+        data = response.json()
 
-except ValueError:
-    print("Response bukan JSON yang valid.")
+        print("\n==============================")
+        print(f"UID: {data.get('UID', uid)}")
+        print(f"PlayerNickname: {data.get('PlayerNickname')}")
+        print(f"LikesGivenByAPI: {data.get('LikesGivenByAPI')}")
+        print(f"LikesbeforeCommand: {data.get('LikesbeforeCommand')}")
+        print(f"LikesafterCommand: {data.get('LikesafterCommand')}")
+        print("==============================")
+
+    except Exception as e:
+        print(f"\nUID {uid} Error: {e}")
+
+    time.sleep(1)
