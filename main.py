@@ -1,3 +1,4 @@
+
 import requests
 import time
 
@@ -16,33 +17,53 @@ api_key = "LCXNR"
 with open("sep.txt", "r") as file:
     uids = [line.strip() for line in file if line.strip()]
 
-for uid in uids:
+print(f"Total UID: {len(uids)}")
+
+for index, uid in enumerate(uids, start=1):
+
     params = {
         "uid": uid,
         "server_name": server_name,
         "key": api_key
     }
 
-    try:
-        response = requests.get(
-            url,
-            params=params,
-            headers=headers,
-            timeout=30
-        )
+    print(f"\nMemproses UID {index}/{len(uids)}: {uid}")
 
-        response.raise_for_status()
-        data = response.json()
+    for attempt in range(1, 4):
+        try:
+            response = requests.get(
+                url,
+                params=params,
+                headers=headers,
+                timeout=(10, 60)
+            )
 
-        print("\n==============================")
-        print(f"UID: {data.get('UID', uid)}")
-        print(f"PlayerNickname: {data.get('PlayerNickname')}")
-        print(f"LikesGivenByAPI: {data.get('LikesGivenByAPI')}")
-        print(f"LikesbeforeCommand: {data.get('LikesbeforeCommand')}")
-        print(f"LikesafterCommand: {data.get('LikesafterCommand')}")
-        print("==============================")
+            response.raise_for_status()
+            data = response.json()
 
-    except Exception as e:
-        print(f"\nUID {uid} Error: {e}")
+            print("\n==============================")
+            print(f"UID: {data.get('UID', uid)}")
+            print(f"PlayerNickname: {data.get('PlayerNickname')}")
+            print(f"LikesGivenByAPI: {data.get('LikesGivenByAPI')}")
+            print(f"LikesbeforeCommand: {data.get('LikesbeforeCommand')}")
+            print(f"LikesafterCommand: {data.get('LikesafterCommand')}")
+            print("==============================")
+
+            break
+
+        except requests.exceptions.RequestException as e:
+            print(f"UID {uid} Attempt {attempt}/3 Error: {e}")
+
+            if attempt < 3:
+                print("Mencoba kembali dalam 5 detik...")
+                time.sleep(5)
+            else:
+                print(f"UID {uid} gagal setelah 3 percobaan.")
+
+        except ValueError as e:
+            print(f"UID {uid} JSON Error: {e}")
+            break
 
     time.sleep(1)
+
+print("\nSemua UID selesai diproses.")
