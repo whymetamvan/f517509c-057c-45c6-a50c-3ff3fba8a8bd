@@ -1,7 +1,10 @@
+
 name: Run Python Script
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 23 * * *'
 
 permissions:
   contents: write
@@ -29,7 +32,9 @@ jobs:
           if [ -s log.txt ]; then
             printf '\n' >> log.txt
           fi
+
           printf '===== Run started at %s =====\n' "$(date -u '+%Y-%m-%d %H:%M:%S UTC')" >> log.txt
+
           python -u main.py >> log.txt 2>&1
 
       - name: Upload log as artifact
