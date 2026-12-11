@@ -5,42 +5,217 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1020">
   <title>Log Dashboard</title>
+
   <style>
-    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b1020; color: #e8edf8; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top left, #172340 0, #0b1020 48rem); }
-    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0; }
-    .topline { color: #91a4c7; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { margin: 10px 0 8px; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.04em; }
-    .intro { margin: 0; color: #aab6cb; line-height: 1.65; }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 28px 0 18px; }
-    .search { flex: 1 1 260px; min-width: 0; padding: 12px 14px; border: 1px solid #293650; border-radius: 10px; outline: none; background: #111a2b; color: #e8edf8; font: inherit; }
-    .search:focus { border-color: #7c9cff; box-shadow: 0 0 0 3px #7c9cff2b; }
-    button { padding: 12px 16px; border: 0; border-radius: 10px; background: #7c9cff; color: #10172a; font: inherit; font-weight: 700; cursor: pointer; }
-    button:hover { background: #9ab2ff; }
-    .status { min-height: 24px; margin: 8px 0 14px; color: #91a4c7; font-size: .9rem; }
-    .table-wrap { overflow-x: auto; border: 1px solid #26334b; border-radius: 14px; background: #111827d9; }
-    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
-    th, td { padding: 14px 16px; border-bottom: 1px solid #26334b; }
-    th { color: #9fb0cc; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
-    td { color: #e1e8f4; font-size: .92rem; }
-    tbody tr:last-child td { border-bottom: 0; }
-    tbody tr:hover { background: #1b2940; }
-    .empty { padding: 28px 16px; color: #aab6cb; text-align: center; white-space: normal; }
-    footer { margin-top: 16px; color: #7687a5; font-size: .82rem; line-height: 1.6; }
-    @media (max-width: 600px) { main { padding: 36px 0; } th, td { padding: 12px; } }
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1020;
+      color: #e8edf8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(
+        ellipse at top left,
+        #172340 0,
+        #0b1020 48rem
+      );
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 56px 0;
+    }
+
+    .topline {
+      color: #91a4c7;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 8px;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: -.04em;
+    }
+
+    .intro {
+      margin: 0;
+      color: #aab6cb;
+      line-height: 1.65;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 18px;
+    }
+
+    .search {
+      flex: 1 1 260px;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid #293650;
+      border-radius: 10px;
+      outline: none;
+      background: #111a2b;
+      color: #e8edf8;
+      font: inherit;
+    }
+
+    .search:focus {
+      border-color: #7c9cff;
+      box-shadow: 0 0 0 3px #7c9cff2b;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #7c9cff;
+      color: #10172a;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #9ab2ff;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .status {
+      min-height: 24px;
+      margin: 8px 0 14px;
+      color: #91a4c7;
+      font-size: .9rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #26334b;
+      border-radius: 14px;
+      background: #111827d9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #26334b;
+    }
+
+    th {
+      color: #9fb0cc;
+      font-size: .76rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: #e1e8f4;
+      font-size: .92rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #1b2940;
+    }
+
+    .empty {
+      padding: 28px 16px;
+      color: #aab6cb;
+      text-align: center;
+      white-space: normal;
+    }
+
+    footer {
+      margin-top: 16px;
+      color: #7687a5;
+      font-size: .82rem;
+      line-height: 1.6;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #7ee0a3;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 36px 0;
+      }
+
+      th, td {
+        padding: 12px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <main>
     <div class="topline">GitHub Pages</div>
+
     <h1>Log Dashboard</h1>
-    <p class="intro">Ringkasan hasil yang dibaca dari <code>log.txt</code> di repository.</p>
+
+    <p class="intro">
+      Ringkasan hasil yang dibaca dari
+      <code>log.txt</code> di repository.
+    </p>
+
     <div class="toolbar">
-      <input id="search" class="search" type="search" placeholder="Cari UID atau nickname..." aria-label="Cari UID atau nickname">
-      <button id="refresh" type="button">Muat ulang</button>
+      <input
+        id="search"
+        class="search"
+        type="search"
+        placeholder="Cari UID atau nickname..."
+        aria-label="Cari UID atau nickname"
+      >
+
+      <button id="refresh" type="button">
+        Muat ulang
+      </button>
     </div>
-    <p id="status" class="status" role="status" aria-live="polite">Memuat log...</p>
+
+    <p id="status" class="status" role="status" aria-live="polite">
+      Memuat log...
+    </p>
+
     <div class="table-wrap">
       <table>
         <thead>
@@ -52,49 +227,106 @@
             <th>LikesafterCommand</th>
           </tr>
         </thead>
+
         <tbody id="results"></tbody>
       </table>
     </div>
-    <footer>Halaman diperbarui setiap kali workflow menyimpan perubahan pada <code>log.txt</code>. Isi halaman ini dapat diakses publik.</footer>
+
+    <footer>
+      <span class="live-indicator">
+        <span class="live-dot"></span>
+        AUTO REFRESH AKTIF
+      </span>
+      <br>
+      Pemeriksaan log otomatis setiap 5 detik.
+      <br>
+      Terakhir diperbarui: <span id="last-updated">Belum ada</span>
+      <br>
+      Data akan diperbarui setelah file terbaru tersedia di GitHub Pages.
+      Isi halaman ini dapat diakses publik.
+    </footer>
   </main>
+
   <script>
     const results = document.querySelector("#results");
     const status = document.querySelector("#status");
     const search = document.querySelector("#search");
-    let records = [];
+    const refreshButton = document.querySelector("#refresh");
+    const lastUpdated = document.querySelector("#last-updated");
 
+    let records = [];
+    let isLoading = false;
+    let hasLoaded = false;
+
+    // Parse isi log.txt
     function parseLog(text) {
       const entries = [];
       let current = null;
-      const fields = new Set(["PlayerNickname", "LikesGivenByAPI", "LikesbeforeCommand", "LikesafterCommand"]);
+
+      const fields = new Set([
+        "PlayerNickname",
+        "LikesGivenByAPI",
+        "LikesbeforeCommand",
+        "LikesafterCommand"
+      ]);
 
       for (const line of text.split(/\r?\n/)) {
-        const match = line.match(/^(UID|PlayerNickname|LikesGivenByAPI|LikesbeforeCommand|LikesafterCommand):\s*(.*)$/);
+        const match = line.match(
+          /^(UID|PlayerNickname|LikesGivenByAPI|LikesbeforeCommand|LikesafterCommand):\s*(.*)$/
+        );
+
         if (!match) continue;
+
         const [, key, value] = match;
+
         if (key === "UID") {
-          if (current) entries.push(current);
-          current = { UID: value.trim() || "-" };
-          for (const field of fields) current[field] = "-";
+          if (current) {
+            entries.push(current);
+          }
+
+          current = {
+            UID: value.trim() || "-"
+          };
+
+          for (const field of fields) {
+            current[field] = "-";
+          }
+
         } else if (current) {
           current[key] = value.trim() || "-";
         }
       }
-      if (current) entries.push(current);
+
+      if (current) {
+        entries.push(current);
+      }
+
       return entries;
     }
 
+    // Render tabel
     function render() {
       const query = search.value.trim().toLocaleLowerCase();
-      const visible = records.filter(record => Object.values(record).some(value => value.toLocaleLowerCase().includes(query)));
+
+      const visible = records.filter(record =>
+        Object.values(record).some(value =>
+          value.toLocaleLowerCase().includes(query)
+        )
+      );
+
       results.replaceChildren();
 
       if (!visible.length) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
+
         cell.colSpan = 5;
         cell.className = "empty";
-        cell.textContent = records.length ? "Tidak ada hasil yang cocok." : "Belum ada data hasil di log.txt.";
+
+        cell.textContent = records.length
+          ? "Tidak ada hasil yang cocok."
+          : "Belum ada data hasil di log.txt.";
+
         row.append(cell);
         results.append(row);
         return;
@@ -102,36 +334,104 @@
 
       for (const record of [...visible].reverse()) {
         const row = document.createElement("tr");
-        for (const key of ["UID", "PlayerNickname", "LikesGivenByAPI", "LikesbeforeCommand", "LikesafterCommand"]) {
+
+        for (const key of [
+          "UID",
+          "PlayerNickname",
+          "LikesGivenByAPI",
+          "LikesbeforeCommand",
+          "LikesafterCommand"
+        ]) {
           const cell = document.createElement("td");
+
           cell.textContent = record[key];
           row.append(cell);
         }
+
         results.append(row);
       }
     }
 
+    // Ambil log terbaru
     async function loadLog() {
-      status.textContent = "Memuat log...";
+      // Mencegah fetch berjalan bersamaan
+      if (isLoading) return;
+
+      isLoading = true;
+      refreshButton.disabled = true;
+
+      if (!hasLoaded) {
+        status.textContent = "Memuat log...";
+      }
+
       try {
-        const response = await fetch(`log.txt?refresh=${Date.now()}`, { cache: "no-store" });
+        const response = await fetch(
+          `./log.txt?refresh=${Date.now()}`,
+          {
+            cache: "no-store"
+          }
+        );
+
         if (!response.ok) {
-          if (response.status === 404) throw new Error("log.txt belum tersedia. Jalankan workflow 'Run Python Script' dari tab Actions terlebih dahulu.");
-          throw new Error(`Gagal membaca log.txt (HTTP ${response.status}).`);
+          if (response.status === 404) {
+            throw new Error(
+              "log.txt belum tersedia. Jalankan workflow terlebih dahulu."
+            );
+          }
+
+          throw new Error(
+            `Gagal membaca log.txt (HTTP ${response.status}).`
+          );
         }
-        records = parseLog(await response.text());
+
+        const text = await response.text();
+        const newRecords = parseLog(text);
+
+        // Simpan data terbaru
+        records = newRecords;
+
+        // Perbarui tampilan
         render();
-        status.textContent = `${records.length} record dimuat.`;
+
+        hasLoaded = true;
+
+        // Waktu pembaruan
+        lastUpdated.textContent = new Date().toLocaleTimeString("id-ID");
+
+        status.textContent =
+          `${records.length} record dimuat. Pembaruan otomatis aktif.`;
+
       } catch (error) {
-        records = [];
-        render();
-        status.textContent = error.message;
+        // Data sebelumnya tetap ditampilkan jika fetch gagal
+        if (!hasLoaded) {
+          status.textContent = error.message;
+        } else {
+          status.textContent =
+            `Gagal memperbarui log: ${error.message} Data sebelumnya tetap ditampilkan.`;
+        }
+
+        console.error("Log refresh error:", error);
+
+      } finally {
+        isLoading = false;
+        refreshButton.disabled = false;
       }
     }
 
+    // Pencarian langsung
     search.addEventListener("input", render);
-    document.querySelector("#refresh").addEventListener("click", loadLog);
+
+    // Tombol refresh manual
+    refreshButton.addEventListener("click", loadLog);
+
+    // Muat log saat halaman pertama dibuka
     loadLog();
+
+    // Auto refresh setiap 5 detik
+    setInterval(() => {
+      loadLog();
+    }, 5000);
+
   </script>
 </body>
 </html>
