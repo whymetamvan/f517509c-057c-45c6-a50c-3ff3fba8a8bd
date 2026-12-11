@@ -64,6 +64,6 @@ for index, uid in enumerate(uids, start=1):
             print(f"UID {uid} JSON Error: {e}")
             break
 
-    time.sleep(1)
+    time.sleep(300)
 
 print("\nSemua UID selesai diproses.")
