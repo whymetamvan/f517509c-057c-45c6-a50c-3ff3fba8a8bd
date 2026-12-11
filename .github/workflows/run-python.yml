@@ -1,3 +1,4 @@
+
 name: Run Python Script
 
 on:
@@ -17,10 +18,15 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: |
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          fi
+        run: pip install -r requirements.txt
 
       - name: Run main.py
-        run: python main.py
+        run: python -u main.py > log.txt 2>&1
+
+      - name: Upload log.txt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-log
+          path: log.txt
+          if-no-files-found: warn
