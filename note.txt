@@ -1,0 +1,12 @@
+https://fflikee-peach.vercel.app/nmcdx&like?uid=44152621&server_name=BD&key=LCXNR
+
+fetch("https://fflikee-peach.vercel.app/nmcdx&like?uid=44152621&server_name=BD&key=LCXNR", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en,ja;q=0.9,id;q=0.8,ko;q=0.7",
+    "priority": "u=1, i",
+    "Referer": "https://fflikee-peach.vercel.app/"
+  },
+  "body": null,
+  "method": "GET"
+});
